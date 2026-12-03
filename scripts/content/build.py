@@ -28,6 +28,10 @@ SRC.update({
  "inpi": {"n": "INPI", "u": "https://www.inpi.fr/"},
  "insee": {"n": "INSEE", "u": "https://www.insee.fr/"},
  "hal": {"n": "HAL, archive ouverte", "u": "https://hal.science/"},
+ "opus55": {"n": "Anthropic, Prompting Claude Opus 5.5", "u": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5"},
+ "privfb": {"n": "Anthropic, Is my data used for model training?", "u": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training"},
+ "oaishare": {"n": "OpenAI, ChatGPT Shared Links FAQ", "u": "https://help.openai.com/en/articles/7925741-chatgpt-shared-links-faq"},
+ "c101": {"n": "Claude 101, guides gratuits (auteur indépendant)", "u": "https://claude101.com/"},
 })
 BLOC_S = {1: "Socle : prise en main", 5: "Socle : au quotidien", 9: "Socle : autonomie"}
 steps = []

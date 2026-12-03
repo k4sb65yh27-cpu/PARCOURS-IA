@@ -250,34 +250,50 @@ function locked(s: Step) {
   return "Validez l'étape précédente de cette voie pour ouvrir celle-ci, ou activez le mode libre dans le profil."
 }
 
-/* Avis unique pour qui avait fini le Socle avant l'ajout de S11 et S12 (27/11/2026) : ses niveaux
-   Formuler, Dialoguer, Comprendre et Organiser comptent désormais ces étapes. Mémorisé sur l'appareil. */
-const NOUV = "parcours-ia-nouveautes-2026-11-27"
+/** Avis affichés au-dessus du chemin quand des étapes s'ajoutent après la dernière étape validée. Un seul à la fois, mémorisé sur l'appareil une fois lu. */
+const NOUVEAUTES = [
+  {
+    cle: "parcours-ia-nouveautes-2026-11-27",
+    avant: "so10",
+    cible: "so11",
+    texte:
+      "Deux étapes s'ajoutent à la fin du Socle : S11, obtenir le bon résultat en un minimum d'échanges, et S12, gérer ses tokens et ses limites d'usage. Vos acquis sont conservés. Les compétences Formuler, Dialoguer, Comprendre et Organiser comptent désormais ces étapes pour le niveau Autonomie. Le glossaire passe aussi à 69 termes.",
+  },
+  {
+    cle: "parcours-ia-nouveautes-2026-12-03",
+    avant: "so12",
+    cible: "so13",
+    texte:
+      "Une étape s'ajoute à la fin du Socle : S13, les réflexes qui changent le résultat (corriger à la source, ne pas souffler la réponse, marquer le texte collé, savoir ce qui sort de la conversation, contourner les détecteurs d'IA). Vos acquis sont conservés. Les compétences Dialoguer, Vérifier et Protéger comptent désormais cette étape pour le niveau Autonomie. Quatre défis et trois termes du glossaire s'ajoutent.",
+  },
+]
+const vue = (cle: string) => {
+  try {
+    return !!localStorage.getItem(cle)
+  } catch {
+    return true
+  }
+}
 function Nouveautes() {
-  const [vu, setVu] = useState(() => {
-    try {
-      return !!localStorage.getItem(NOUV)
-    } catch {
-      return true
-    }
-  })
-  if (vu || !BYID.so10 || !validated(BYID.so10) || (BYID.so11 && validated(BYID.so11))) return null
+  const [, maj] = useState(0)
+  const n = NOUVEAUTES.find(
+    (x) => !vue(x.cle) && BYID[x.avant] && validated(BYID[x.avant]) && BYID[x.cible] && !validated(BYID[x.cible]),
+  )
+  if (!n) return null
   return (
     <section aria-label="Nouveautés" className="mx-4 mt-4 rounded-2xl border-2 border-line p-4">
       <h2 className="font-black">Nouveautés</h2>
-      <p className="mt-1 text-sm leading-relaxed">
-        Deux étapes s'ajoutent à la fin du Socle : S11, obtenir le bon résultat en un minimum d'échanges, et S12, gérer ses tokens et ses limites d'usage. Vos acquis sont conservés. Les compétences Formuler, Dialoguer, Comprendre et Organiser comptent désormais ces étapes pour le niveau Autonomie. Le glossaire passe aussi à 69 termes.
-      </p>
+      <p className="mt-1 text-sm leading-relaxed">{n.texte}</p>
       <button
         type="button"
         className="tile mt-3 w-full justify-center"
         onClick={() => {
           try {
-            localStorage.setItem(NOUV, "1")
+            localStorage.setItem(n.cle, "1")
           } catch {
             /* stockage indisponible */
           }
-          setVu(true)
+          maj((k) => k + 1)
         }}
       >
         Compris

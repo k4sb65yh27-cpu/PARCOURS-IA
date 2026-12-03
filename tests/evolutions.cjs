@@ -1,9 +1,10 @@
-// Évolutions du 27/11/2026 : progression antérieure conservée, avis « Nouveautés », leçon S11 sans faute, glossaire.
+// Évolutions du 27/11/2026 et du 03/12/2026 : progression antérieure conservée, avis « Nouveautés », leçon de l'étape cible sans faute, glossaire.
 // Usage : npx vite preview, puis node tests/evolutions.cjs <dossier> http://localhost:4173/ light|dark <profil>
 const { chromium } = require('playwright');
 const fs = require('fs');
 const [out, url, theme = 'light', profil = 'juriste', cible = 'so11'] = process.argv.slice(2);
-// cible so12 : S11 déjà validée, l'avis Nouveautés ne s'affiche plus et S12 devient l'étape courante.
+// cible so12 : S11 déjà validée, aucun avis et S12 devient l'étape courante.
+// cible so13 : S1 à S12 validées, l'avis sur S13 s'affiche et S13 devient l'étape courante.
 const content = JSON.parse(fs.readFileSync('src/data/content.json', 'utf8'));
 const items = [];
 for (const s of content.STEPS) {
@@ -16,7 +17,9 @@ const find = (q) => items.find(i => i.q === q) || items.find(i => i.type === 'cl
 // Progression d'avant l'ajout : S1 à S10 validées (examen réussi, exercices faits).
 const day = new Date().toISOString().slice(0, 10);
 const steps = {};
-for (const s of content.STEPS.filter(s => s.voie === 'socle' && s.id !== 'so12' && (cible === 'so12' || s.id !== 'so11')))
+const AJOUTS = ['so11', 'so12', 'so13'];
+const nonFaites = AJOUTS.slice(AJOUTS.indexOf(cible));
+for (const s of content.STEPS.filter(s => s.voie === 'socle' && !nonFaites.includes(s.id)))
   steps[s.id] = { ex: Object.fromEntries(s.ex.map((_, i) => [i, true])), best: 100, passed: true, date: day, lessons: 2, xpEx: {}, perfect: false, val: true, notions: true };
 const root = { state: { updatedAt: 1, xp: 2400, streak: { count: 1, lastDay: day }, daily: { day, xp: 0, goal: 20 }, steps, srs: {}, free: false, settings: { sound: false, haptics: false, cadre: 1, outil: 'Claude', profil }, defis: {} }, notes: {}, answers: {}, plan: null, journal: null, tutor: null };
 const res = { profil, theme, errs: [] };
@@ -32,7 +35,7 @@ const check = (name, ok) => { res[name] = ok; if (!ok) res.errs.push('échec : '
   check('pas_de_defilement_horizontal_parcours', !scrollX);
   // Avis Nouveautés
   const nv = p.getByRole('region', { name: 'Nouveautés' });
-  check('avis_nouveautes_attendu', await nv.count() === (cible === 'so11' ? 1 : 0));
+  check('avis_nouveautes_attendu', await nv.count() === (cible === 'so12' ? 0 : 1));
   await p.evaluate(() => window.scrollTo(0, 0));
   await p.screenshot({ path: `${out}/nouveautes_${cible}_${profil}_${theme}.png` });
   // Étape courante : S11
@@ -41,7 +44,7 @@ const check = (name, ok) => { res[name] = ok; if (!ok) res.errs.push('échec : '
   await p.screenshot({ path: `${out}/s11_courante_${cible}_${profil}_${theme}.png` });
   const before = await p.evaluate(() => JSON.parse(localStorage.getItem('parcours-ia-juriste-v2')).state.steps);
   check('progression_conservee', ['so1', 'so5', 'so10'].every(k => before[k]?.passed));
-  if (cible === 'so11') await nv.getByRole('button', { name: 'Compris' }).click();
+  if (cible !== 'so12') await nv.getByRole('button', { name: 'Compris' }).click();
   await p.reload(); await p.waitForTimeout(1000);
   check('avis_masque_apres_compris', await p.getByRole('region', { name: 'Nouveautés' }).count() === 0);
   // Leçon S11 : notions puis leçon, réponses justes
@@ -85,13 +88,13 @@ const check = (name, ok) => { res[name] = ok; if (!ok) res.errs.push('échec : '
   // Glossaire
   await p.getByRole('navigation').getByRole('button', { name: 'Glossaire' }).click();
   await p.waitForTimeout(500);
-  check('glossaire_69_termes', await p.getByText('69 termes', { exact: false }).count() > 0);
+  check('glossaire_72_termes', await p.getByText('72 termes', { exact: false }).count() > 0);
   check('glossaire_sans_defilement_horizontal', !(await p.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)));
   await p.screenshot({ path: `${out}/glossaire_${cible}_${profil}_${theme}.png` });
   await p.getByLabel('Rechercher').fill('tokens');
   await p.waitForTimeout(250);
   const n = await p.locator('main li, li').filter({ has: p.locator('button[aria-expanded]') }).count();
-  check('recherche_filtre', n > 0 && n < 69);
+  check('recherche_filtre', n > 0 && n < 72);
   await p.getByLabel('Rechercher').fill('');
   await p.getByRole('button', { name: 'Tokens et limites', exact: true }).click();
   await p.waitForTimeout(250);
