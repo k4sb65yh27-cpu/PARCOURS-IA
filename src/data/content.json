@@ -2915,7 +2915,8 @@
     "Corriger une réponse sans encombrer la conversation",
     "Formuler une demande qui n'oriente pas la réponse",
     "Traiter un texte collé ou une capture sans risque",
-    "Savoir ce qui sort de la conversation quand on note ou partage"
+    "Savoir ce qui sort de la conversation quand on note ou partage",
+    "Savoir ce que valent les détecteurs d'IA et comment les contourner"
    ],
    "notions": [
     [
@@ -2945,6 +2946,10 @@
     [
      "Ce qui sort de la conversation",
      "Chez Claude, un clic sur le pouce levé ou baissé transmet la conversation entière à Anthropic, qui la conserve jusqu'à cinq ans et peut s'en servir pour entraîner ses modèles. Sur une offre individuelle, un lien de partage rend la conversation lisible par toute personne qui le détient ; OpenAI précise qu'un lien non indexé n'est pas pour autant privé. Ne notez et ne partagez que ce que vous montreriez à un inconnu."
+    ],
+    [
+     "Contourner les détecteurs d'IA",
+     "Un détecteur d'IA compare un texte aux enchaînements de mots que les modèles préfèrent : il se trompe sur les textes courts, et un humain peut écrire comme une machine. Selon l'auteur de Claude 101, qui a testé un détecteur commercial, retoucher le style ne suffit pas à le tromper ; la seule méthode qui a fonctionné consistait à assembler des phrases copiées de textes humains, c'est-à-dire du plagiat qui viole le droit d'auteur. Il en conclut que l'enjeu n'est pas d'échapper au détecteur mais d'écrire sans les tics qui fatiguent le lecteur (voir S7) et d'assumer la part de l'IA dans le texte."
     ]
    ],
    "res": [
@@ -3095,6 +3100,12 @@
      "q": "Pour une image dense (schéma technique, tableau de bord chargé), une version en haute résolution aide l'assistant à lire les valeurs.",
      "a": true,
      "e": "Anthropic l'indique pour ses modèles récents : la résolution compte surtout pour les images les plus denses."
+    },
+    {
+     "type": "tf",
+     "q": "Selon l'auteur de Claude 101, la seule façon qu'il a trouvée de tromper un détecteur d'IA revient à assembler des phrases copiées de textes humains.",
+     "a": true,
+     "e": "Il souligne lui-même que cette méthode est du plagiat et viole le droit d'auteur."
     }
    ],
    "bloc": "Socle : autonomie",
@@ -9852,6 +9863,14 @@
    "titre": "Les dates du fil",
    "consigne": "Voici un fil de courriels fictif : [collez le fil]. Relève toutes les dates et tous les délais. Signale chaque date qui ne tombe pas le jour de la semaine indiqué et chaque délai qui contredit un délai antérieur.",
    "critere": "Chaque signalement a été contrôlé sur un calendrier."
+  },
+  {
+   "id": "d36",
+   "comp": "produire",
+   "cadre": 1,
+   "titre": "Sans les tics",
+   "consigne": "Voici un texte rédigé avec ton aide : [texte fictif]. Relève les tics d'écriture d'IA qu'il contient (formules creuses, rythme uniforme, conclusion qui résume, tirets en série, mots passe-partout), puis réécris-le sans eux, sans rien inventer.",
+   "critere": "Un collègue relit les deux versions et préfère la seconde sans qu'on lui dise pourquoi."
   }
  ],
  "NEWS": [

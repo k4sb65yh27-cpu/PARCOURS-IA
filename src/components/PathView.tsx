@@ -264,7 +264,7 @@ const NOUVEAUTES = [
     avant: "so12",
     cible: "so13",
     texte:
-      "Une étape s'ajoute à la fin du Socle : S13, les réflexes qui changent le résultat (corriger à la source, ne pas souffler la réponse, marquer le texte collé, savoir ce qui sort de la conversation). Vos acquis sont conservés. Les compétences Dialoguer, Vérifier et Protéger comptent désormais cette étape pour le niveau Autonomie. Trois défis et trois termes du glossaire s'ajoutent.",
+      "Une étape s'ajoute à la fin du Socle : S13, les réflexes qui changent le résultat (corriger à la source, ne pas souffler la réponse, marquer le texte collé, savoir ce qui sort de la conversation, contourner les détecteurs d'IA). Vos acquis sont conservés. Les compétences Dialoguer, Vérifier et Protéger comptent désormais cette étape pour le niveau Autonomie. Quatre défis et trois termes du glossaire s'ajoutent.",
   },
 ]
 const vue = (cle: string) => {

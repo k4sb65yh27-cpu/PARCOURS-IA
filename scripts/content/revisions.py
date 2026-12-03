@@ -71,6 +71,7 @@ DEFIS_PLUS = [
  _d("d33", "formuler", 1, "L'éventail", "Donne-moi vingt idées très différentes pour [sujet fictif, par exemple le nom d'un atelier interne sur l'IA]. Pour chacune, estime la probabilité qu'un autre assistant me la propose ; les deux dernières doivent être sous 10 %.", "Vous avez retenu une idée que vous n'auriez pas trouvée seul, et noté pourquoi les premières étaient attendues."),
  _d("d34", "dialoguer", 1, "Reformule d'abord", "[Votre demande sur un cas fictif.] Avant de commencer, reformule avec tes mots mon objectif et le problème à résoudre ; s'il te manque du contexte, pose-moi tes questions.", "La reformulation a révélé au moins un point que votre demande laissait ambigu."),
  _d("d35", "verifier", 1, "Les dates du fil", "Voici un fil de courriels fictif : [collez le fil]. Relève toutes les dates et tous les délais. Signale chaque date qui ne tombe pas le jour de la semaine indiqué et chaque délai qui contredit un délai antérieur.", "Chaque signalement a été contrôlé sur un calendrier."),
+ _d("d36", "produire", 1, "Sans les tics", "Voici un texte rédigé avec ton aide : [texte fictif]. Relève les tics d'écriture d'IA qu'il contient (formules creuses, rythme uniforme, conclusion qui résume, tirets en série, mots passe-partout), puis réécris-le sans eux, sans rien inventer.", "Un collègue relit les deux versions et préfère la seconde sans qu'on lui dise pourquoi."),
 ]
 
 # Point 5 : statut des brèves sans crochets
