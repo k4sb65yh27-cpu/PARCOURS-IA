@@ -68,6 +68,9 @@ DEFIS_PLUS = [
  _d("d30", "organiser", 1, "Demandes groupées", "Voici trois demandes liées sur le même document fictif : [demande 1], [demande 2], [demande 3]. Traite-les dans une seule réponse, une section par demande.", "Une seule réponse couvre les trois demandes : deux échanges évités."),
  _d("d31", "dialoguer", 1, "Enchaîner sur la sortie", "À partir du tableau que tu viens de produire, rédige le courriel de synthèse pour [destinataire fictif], en laissant de côté les lignes sans enjeu.", "Le courriel reprend le tableau sans que vous ayez recollé la matière."),
  _d("d32", "dialoguer", 1, "Le bon réglage", "Je vais te confier deux tâches : [reformulation courte] et [comparaison de deux documents fictifs]. Pour chacune, dis-moi quel mode, quel modèle et quel niveau d'effort conviennent, et pourquoi.", "Vous avez appliqué le réglage proposé et constaté la différence de temps de réponse."),
+ _d("d33", "formuler", 1, "L'éventail", "Donne-moi vingt idées très différentes pour [sujet fictif, par exemple le nom d'un atelier interne sur l'IA]. Pour chacune, estime la probabilité qu'un autre assistant me la propose ; les deux dernières doivent être sous 10 %.", "Vous avez retenu une idée que vous n'auriez pas trouvée seul, et noté pourquoi les premières étaient attendues."),
+ _d("d34", "dialoguer", 1, "Reformule d'abord", "[Votre demande sur un cas fictif.] Avant de commencer, reformule avec tes mots mon objectif et le problème à résoudre ; s'il te manque du contexte, pose-moi tes questions.", "La reformulation a révélé au moins un point que votre demande laissait ambigu."),
+ _d("d35", "verifier", 1, "Les dates du fil", "Voici un fil de courriels fictif : [collez le fil]. Relève toutes les dates et tous les délais. Signale chaque date qui ne tombe pas le jour de la semaine indiqué et chaque délai qui contredit un délai antérieur.", "Chaque signalement a été contrôlé sur un calendrier."),
 ]
 
 # Point 5 : statut des brèves sans crochets

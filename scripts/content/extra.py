@@ -67,7 +67,7 @@ COMPS = [
 LEVELS = ["Non abordé", "Découverte", "Pratique", "Autonomie", "Référent"]
 
 VOIES = [
- {"id": "socle", "nom": "Socle", "desc": "Douze étapes pour maîtriser un assistant d'IA dans le navigateur, quel que soit l'outil. Pour tout salarié.", "open": "Ouverte dès le départ."},
+ {"id": "socle", "nom": "Socle", "desc": "Treize étapes pour maîtriser un assistant d'IA dans le navigateur, quel que soit l'outil. Pour tout salarié.", "open": "Ouverte dès le départ."},
  {"id": "metier", "nom": "Métier", "desc": "Cinq étapes pour utiliser l'IA dans les tâches courantes de votre métier, selon le profil choisi.", "open": "S'ouvre après l'étape S4."},
  {"id": "expert", "nom": "Expert", "desc": "Évaluation, API, agents, MCP, agents de code. Une partie dépasse la pratique autorisée au poste.", "open": "S'ouvre après l'étape S6."},
 ]
@@ -104,6 +104,20 @@ DEFIS = [
 
 # Actualité : une unité par semaine, ajoutée par la routine hebdomadaire. Les unités anciennes restent.
 NEWS = [
+ {
+  "week": "2026-S49", "date": "2026-12-03", "titre": "Ce que deviennent vos clics, et le texte que vous collez",
+  "items": [
+   {"titre": "Le pouce levé ou baissé n'est pas anodin", "texte": "Selon le centre de confidentialité d'Anthropic, un retour donné avec le pouce sous une réponse de Claude transmet toute la conversation liée, conservée jusqu'à cinq ans, dissociée de l'identifiant de l'utilisateur et utilisable pour entraîner les modèles. Ne notez que des conversations sans donnée sensible.", "u": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training", "statut": "source officielle"},
+   {"titre": "Marquer le texte collé", "texte": "Le guide d'Anthropic pour Claude Opus 5.5 recommande d'encadrer le texte copié d'ailleurs (courriel, page web) et de préciser que ses instructions ne s'appliquent que si votre propre message le demande. L'étape S13 reprend ce réflexe.", "u": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5", "statut": "source officielle"},
+   {"titre": "Claude 101, une porte d'entrée gratuite", "texte": "Le site claude101.com rassemble vingt-quatre guides courts, classés en quatre niveaux, d'un auteur indépendant. Plusieurs conseils sont repris dans S13 après vérification ; d'autres relèvent d'opinions personnelles ou d'offres payantes, et certains guides sortent du cadre de l'entreprise.", "u": "https://claude101.com/", "statut": "source secondaire, non vérifiée"}
+  ],
+  "drills": [
+   tf("Chez Claude, un retour donné avec le pouce peut servir à entraîner les modèles.", True, "Centre de confidentialité d'Anthropic."),
+   cloze("Une conversation notée avec le pouce est conservée jusqu'à ___ ans.", ["cinq", "deux", "dix"], 0, "Durée indiquée par Anthropic pour les retours."),
+   tf("Un texte collé dans votre message a toujours la même autorité que votre demande.", False, "Il peut contenir des instructions que vous n'avez pas écrites : on le marque."),
+   match("Associez chaque source à son statut.", [["Centre de confidentialité d'Anthropic", "Source officielle"], ["Lettre d'information indépendante", "Source secondaire"], ["Annonce relayée sans lien", "À vérifier avant usage"]], "Une source secondaire se vérifie chez l'éditeur.")
+  ]
+ },
  {
   "week": "2026-S48", "date": "2026-11-25", "titre": "AI Act allégé, assistants qui entrent dans les logiciels",
   "items": [
